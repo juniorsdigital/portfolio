@@ -14,15 +14,15 @@ export function Offerings() {
           tone="paper"
           kicker="01 / Services"
           id="services-title"
-          title="Three lanes. One person."
+          title="Four lanes. One person."
           aside={
             <p className="text-lg text-slate">
-              Hire one lane or all three. Either way you deal with the person
+              Hire one lane or all four. Either way you deal with the person
               doing the work — and you see the price before it starts.
             </p>
           }
         />
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
           {SERVICES.map((service) => (
             <article
               key={service.slug}

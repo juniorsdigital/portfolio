@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Contact — get a quote",
-  description: `Get a fixed quote for graphic design, video editing or marketing from ${SITE.name}, a freelancer in ${SITE.location}. Send a brief and get a scope back by email.`,
+  description: `Get a fixed quote for graphic design, video editing, marketing or 3D product scenes from ${SITE.name}, a freelancer in ${SITE.location}. Send a brief and get a scope back by email.`,
   path: "/contact",
 });
 
