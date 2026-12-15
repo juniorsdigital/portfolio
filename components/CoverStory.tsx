@@ -12,7 +12,7 @@ export function CoverStory({
   onClose: () => void;
 }) {
   return (
-    <Dialog onClose={onClose} label={cover.title} wide>
+    <Dialog onClose={onClose} label={cover.title} size="lg">
       {(titleId) => (
         <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div

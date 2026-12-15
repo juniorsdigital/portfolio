@@ -12,9 +12,10 @@ const SITE_UPDATED = "2026-11-11";
 const UPDATED: Record<string, string> = {
   "/brand": "2026-11-05",
   "": "2026-12-14",
-  "/services": "2026-12-14",
+  "/services": "2026-12-15",
   "/services/graphic-design": "2026-12-14",
-  "/services/3d-product-scenes": "2026-12-14",
+  "/services/3d-product-scenes": "2026-12-15",
+  "/3d": "2026-12-15",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: "/services", priority: 0.9 },
     ...SERVICES.map((s) => ({ route: serviceHref(s), priority: 0.8 })),
     { route: "/work", priority: 0.8 },
+    { route: "/3d", priority: 0.8 },
     ...CASE_STUDIES.map((p) => ({ route: `/work/${p.id}`, priority: 0.7 })),
     { route: "/about", priority: 0.6 },
     { route: "/contact", priority: 0.6 },

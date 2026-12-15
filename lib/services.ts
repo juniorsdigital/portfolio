@@ -172,8 +172,106 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    slug: "video-editing",
+    slug: "3d-product-scenes",
     num: "02",
+    name: "3D product scenes",
+    seoTitle: "Stylized 3D product scenes, loops & campaigns",
+    seoDescription:
+      "Stylized 3D product scenes and short loops for small brands: built in Blender, cropped for every channel, with fixed quotes. From $300 per scene.",
+    headline: { lead: "3D product scenes", accent: "with a world around them." },
+    lede: "Your product in a small, stylized place that tells people what it's for. I model the product and the set in Blender, light it, and deliver stills and loops sized for your store, your feed and your ads.",
+    summary:
+      "Stylized scenes and short loops that put your product somewhere worth looking at, sized for every channel.",
+    packages: [
+      {
+        name: "Single hero scene",
+        price: 300,
+        unit: "per scene",
+        body: "One finished scene built around one product and one idea. A good first project.",
+        includes: [
+          "One stylized 3D still",
+          "1:1, 4:5, 9:16 and 16:9 crops",
+          "Digital and social use",
+          "Two rounds of revisions",
+        ],
+        turnaround: "Timeline set in your quote",
+      },
+      {
+        name: "3D launch pack",
+        price: 1200,
+        unit: "per launch",
+        body: "Enough to open a launch: two scenes and one moving loop, all from the same world.",
+        includes: [
+          "Two hero scenes",
+          "One 8–12 second loop",
+          "Every social crop",
+          "Two rounds of revisions",
+        ],
+        turnaround: "Timeline set in your quote",
+      },
+      {
+        name: "Series launch",
+        price: 900,
+        unit: "per launch",
+        body: "The next color, flavor or season, using the product I've already built for you.",
+        includes: [
+          "New scene or variant",
+          "Reuses your existing 3D product",
+          "Every social crop",
+          "Two rounds of revisions",
+        ],
+        turnaround: "Timeline set in your quote",
+      },
+      {
+        name: "Full 3D campaign",
+        price: 2750,
+        unit: "per campaign",
+        body: "The whole set, from the hero image to the store page to the ads.",
+        includes: [
+          "Two hero scenes, plus detail and product-only renders",
+          "Loop and product turntable",
+          "Process breakdown video",
+          "Ad mockups",
+        ],
+        turnaround: "Timeline set in your quote",
+      },
+    ],
+    stats: [
+      { value: "75+", label: "OvaniSound packs delivered with 3D box renders" },
+    ],
+    proof: ["ovani"],
+    fit: [
+      "Your product photos are clean, but they don't show what the product is for.",
+      "You need launch images before the stock, the location or the season is ready.",
+      "You add flavors, colors or sizes often and want each one to match the last.",
+    ],
+    faqs: [
+      {
+        q: "Can I run these as paid ads?",
+        a: "Yes. Once the invoice is paid, the images and video are yours to use anywhere: your store, social, paid ads, print or out-of-home. There are no usage fees on top of the package price.",
+      },
+      {
+        q: "What can I add to a package?",
+        a: "Extra stills are $200, detail renders $150, a product turntable $250, and 10 more seconds of animation $500. A posable 3D character or mascot is $600.",
+      },
+      {
+        q: "What do you need from me?",
+        a: "Clear photos from every side, the measurements, and your label or logo files. If you have a CAD file, send that too.",
+      },
+      {
+        q: "Will it look exactly like a photo?",
+        a: "No, and that's the point. Your product stays accurate, while the world around it is stylized. If you need a plain photo on white, a photographer is a better fit.",
+      },
+      {
+        q: "Do I get the Blender files?",
+        a: "You get the finished images and video, and they're yours once the invoice is paid. The working .blend scene files are a separate add-on, at an extra 50%.",
+      },
+    ],
+    serviceTypes: ["3D product visualization", "3D animation", "Product rendering"],
+  },
+  {
+    slug: "video-editing",
+    num: "03",
     name: "Video editing",
     seoTitle: "Freelance video editor — trailers, promos & social video",
     seoDescription:
@@ -268,7 +366,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "marketing",
-    num: "03",
+    num: "04",
     name: "Marketing",
     seoTitle: "Google Business Profile management, Philadelphia",
     seoDescription:
@@ -364,104 +462,6 @@ export const SERVICES: Service[] = [
       "Local SEO",
       "Campaign management",
     ],
-  },
-  {
-    slug: "3d-product-scenes",
-    num: "04",
-    name: "3D product scenes",
-    seoTitle: "Stylized 3D product scenes, loops & campaigns",
-    seoDescription:
-      "Stylized 3D product scenes and short loops for small brands: built in Blender, cropped for every channel, with fixed quotes. From $300 per scene.",
-    headline: { lead: "3D product scenes", accent: "with a world around them." },
-    lede: "Your product in a small, stylized place that tells people what it's for. I model the product and the set in Blender, light it, and deliver stills and loops sized for your store, your feed and your ads.",
-    summary:
-      "Stylized scenes and short loops that put your product somewhere worth looking at, sized for every channel.",
-    packages: [
-      {
-        name: "Single hero scene",
-        price: 300,
-        unit: "per scene",
-        body: "One finished scene built around one product and one idea. A good first project.",
-        includes: [
-          "One stylized 3D still",
-          "1:1, 4:5, 9:16 and 16:9 crops",
-          "Digital and social use",
-          "Two rounds of revisions",
-        ],
-        turnaround: "Timeline set in your quote",
-      },
-      {
-        name: "3D launch pack",
-        price: 1200,
-        unit: "per launch",
-        body: "Enough to open a launch: two scenes and one moving loop, all from the same world.",
-        includes: [
-          "Two hero scenes",
-          "One 8–12 second loop",
-          "Every social crop",
-          "Two rounds of revisions",
-        ],
-        turnaround: "Timeline set in your quote",
-      },
-      {
-        name: "Series launch",
-        price: 900,
-        unit: "per launch",
-        body: "The next color, flavor or season, using the product I've already built for you.",
-        includes: [
-          "New scene or variant",
-          "Reuses your existing 3D product",
-          "Every social crop",
-          "Two rounds of revisions",
-        ],
-        turnaround: "Timeline set in your quote",
-      },
-      {
-        name: "Full 3D campaign",
-        price: 2750,
-        unit: "per campaign",
-        body: "The whole set, from the hero image to the store page to the ads.",
-        includes: [
-          "Two hero scenes, plus detail and product-only renders",
-          "Loop and product turntable",
-          "Process breakdown video",
-          "Ad mockups",
-        ],
-        turnaround: "Timeline set in your quote",
-      },
-    ],
-    stats: [
-      { value: "75+", label: "OvaniSound packs delivered with 3D box renders" },
-    ],
-    proof: ["ovani"],
-    fit: [
-      "Your product photos are clean, but they don't show what the product is for.",
-      "You need launch images before the stock, the location or the season is ready.",
-      "You add flavors, colors or sizes often and want each one to match the last.",
-    ],
-    faqs: [
-      {
-        q: "Can I run these as paid ads?",
-        a: "Yes. Once the invoice is paid, the images and video are yours to use anywhere: your store, social, paid ads, print or out-of-home. There are no usage fees on top of the package price.",
-      },
-      {
-        q: "What can I add to a package?",
-        a: "Extra stills are $200, detail renders $150, a product turntable $250, and 10 more seconds of animation $500. A posable 3D character or mascot is $600.",
-      },
-      {
-        q: "What do you need from me?",
-        a: "Clear photos from every side, the measurements, and your label or logo files. If you have a CAD file, send that too.",
-      },
-      {
-        q: "Will it look exactly like a photo?",
-        a: "No, and that's the point. Your product stays accurate, while the world around it is stylized. If you need a plain photo on white, a photographer is a better fit.",
-      },
-      {
-        q: "Do I get the Blender files?",
-        a: "You get the finished images and video, and they're yours once the invoice is paid. The working .blend scene files are a separate add-on, at an extra 50%.",
-      },
-    ],
-    serviceTypes: ["3D product visualization", "3D animation", "Product rendering"],
   },
 ];
 

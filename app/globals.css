@@ -64,6 +64,15 @@ html {
   background: var(--ink);
 }
 
+/* Whole-site scale on tablets and up: every size is in rem, so 90% here reads
+ * like browser zoom at 90%. Phones stay at 100% so text and tap targets keep
+ * their size. Percent, not px, so a reader's own font-size setting still applies. */
+@media (min-width: 48rem) {
+  html {
+    font-size: 90%;
+  }
+}
+
 body {
   min-height: 100dvh;
   background: var(--ink);
@@ -320,6 +329,77 @@ body {
 @keyframes fade-in {
   from {
     opacity: 0;
+  }
+}
+}
+
+@layer components {
+/* --- 3D showcase (/3d) --- */
+
+/* A dark stage lit in the render's own color (--tint): a glow behind the
+ * product, a pool of light under it, and a spotlight that follows the cursor. */
+.render-stage {
+  --mx: 50%;
+  --my: 40%;
+  overflow: hidden;
+  background:
+    radial-gradient(55% 45% at 50% 55%, color-mix(in oklab, var(--tint, var(--signal)) 30%, transparent), transparent 75%),
+    radial-gradient(40% 12% at 50% 96%, color-mix(in oklab, var(--tint, var(--signal)) 22%, transparent), transparent 100%),
+    var(--ink-2);
+  box-shadow: 0 2rem 7rem -3rem color-mix(in oklab, var(--tint, var(--signal)) 45%, transparent);
+}
+
+.render-stage:has(.compare-range:focus-visible) {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.render-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(28rem circle at var(--mx) var(--my), rgb(255 255 255 / 0.14), transparent 60%);
+  mix-blend-mode: soft-light;
+  transition: opacity 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .render-stage:hover .render-sheen {
+    opacity: 1;
+  }
+}
+
+/* Renders rise and settle into place as they scroll in. Browsers without
+ * scroll-driven animations just show them. */
+@keyframes render-in {
+  from {
+    opacity: 0;
+    transform: translateY(4rem) scale(0.94);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: render-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+}
+
+/* The hero render fades up once on load. */
+@keyframes render-hero {
+  from {
+    opacity: 0;
+    transform: translateY(2rem) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .render-hero {
+    animation: render-hero 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
 }

@@ -138,6 +138,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <Link href="#pricing" className="btn btn-ghost">
                   See pricing
                 </Link>
+                {service.slug === "3d-product-scenes" ? (
+                  <Link href="/3d" className="btn btn-ghost">
+                    See the renders
+                  </Link>
+                ) : null}
               </div>
             </div>
             <dl className="grid content-start gap-y-4 border-t border-line pt-6 text-[0.9375rem] sm:gap-y-6">

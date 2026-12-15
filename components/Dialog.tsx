@@ -2,6 +2,8 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
+const SIZES = { md: "max-w-3xl", lg: "max-w-5xl", xl: "max-w-[96rem]" } as const;
+
 /**
  * Accessible modal: Esc and backdrop close it, focus moves to the close
  * button on open and back to the trigger on close, and the page behind it
@@ -11,12 +13,12 @@ export function Dialog({
   onClose,
   label,
   children,
-  wide = false,
+  size = "md",
 }: {
   onClose: () => void;
   label: string;
   children: (titleId: string) => ReactNode;
-  wide?: boolean;
+  size?: keyof typeof SIZES;
 }) {
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -46,7 +48,7 @@ export function Dialog({
     >
       <div
         className={`relative max-h-[92dvh] w-full overflow-auto border border-line bg-ink-2 text-paper ${
-          wide ? "max-w-5xl" : "max-w-3xl"
+          SIZES[size]
         }`}
         onClick={(e) => e.stopPropagation()}
       >
