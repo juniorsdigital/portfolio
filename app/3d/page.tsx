@@ -2,7 +2,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { RenderShowcase } from "@/components/RenderShowcase";
 import { SectionHeader } from "@/components/SectionHeader";
-import { RENDERS } from "@/lib/renders";
+import { RENDERS, renderSlides } from "@/lib/renders";
 import { pageMetadata } from "@/lib/seo";
 import { contactHref, fromPrice, getService, serviceHref, startingPrice } from "@/lib/services";
 import { SITE } from "@/lib/site";
@@ -25,13 +25,13 @@ export default function RendersPage() {
         name: "3D product renders",
         url: `${SITE.url}/3d`,
         creator: { "@id": `${SITE.url}/#person` },
-        image: RENDERS.map((r) => ({
+        image: renderSlides(RENDERS).map(({ render, image }) => ({
           "@type": "ImageObject",
-          contentUrl: `${SITE.url}${r.image.src}`,
-          name: r.title,
-          description: r.image.alt,
-          width: r.image.width,
-          height: r.image.height,
+          contentUrl: `${SITE.url}${image.src}`,
+          name: render.title,
+          description: image.alt,
+          width: image.width,
+          height: image.height,
         })),
       },
       {
@@ -53,7 +53,7 @@ export default function RendersPage() {
           <SectionHeader
             as="h1"
             id="renders-title"
-            kicker={`3D / ${RENDERS.length} ${RENDERS.length === 1 ? "render" : "renders"}`}
+            kicker={`3D / ${RENDERS.length} ${RENDERS.length === 1 ? "project" : "projects"}`}
             title={
               <>
                 Products,

@@ -10,7 +10,7 @@ import {
   type PointerEvent,
 } from "react";
 import { Dialog } from "@/components/Dialog";
-import type { Render } from "@/lib/renders";
+import { renderSlides, type Render, type RenderImage, type RenderSlide } from "@/lib/renders";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -104,20 +104,106 @@ function Compare({ render, sizes, priority }: { render: Render; sizes: string; p
   );
 }
 
+const ExpandIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+    <path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" />
+  </svg>
+);
+
+/** One lit frame: an image (or loop / compare), a label chip and an expand button. */
+function Frame({
+  render,
+  image,
+  label,
+  sizes,
+  priority,
+  cutout = false,
+  main = false,
+  className = "",
+  onOpen,
+}: {
+  render: Render;
+  image: RenderImage;
+  label?: string;
+  sizes: string;
+  priority: boolean;
+  /** Transparent product shot: contained and padded so it stands on the stage. */
+  cutout?: boolean;
+  /** The render's main image, which can carry a loop or a clay comparison. */
+  main?: boolean;
+  className?: string;
+  onOpen: () => void;
+}) {
+  return (
+    <div
+      className={`render-stage group relative ${className}`}
+      style={cutout ? undefined : { aspectRatio: `${image.width} / ${image.height}` }}
+      onPointerMove={trackPointer}
+    >
+      {main && render.loop ? (
+        <Loop render={render} priority={priority} />
+      ) : main && render.clay ? (
+        <Compare render={render} sizes={sizes} priority={priority} />
+      ) : (
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={cutout ? "object-contain p-[6%] drop-shadow-[0_2rem_2.5rem_rgba(0,0,0,0.55)]" : "object-cover"}
+        />
+      )}
+      <span className="render-sheen" aria-hidden="true" />
+      {label ? (
+        <span className="kicker pointer-events-none absolute top-3 left-3 z-10 bg-ink/75 px-2.5 py-1.5 text-paper backdrop-blur-sm">
+          {label}
+        </span>
+      ) : null}
+      <button
+        type="button"
+        onClick={onOpen}
+        className="absolute top-3 right-3 z-10 grid h-11 w-11 place-items-center bg-ink/70 text-paper backdrop-blur-sm transition-colors hover:bg-signal hover:text-ink"
+        aria-label={`View ${label ? `${render.title} — ${label}` : render.title} full size`}
+      >
+        <ExpandIcon />
+      </button>
+    </div>
+  );
+}
+
 function Stage({
   render,
   index,
   hero,
+  slideIndex,
   onOpen,
 }: {
   render: Render;
   index: number;
   hero: boolean;
-  onOpen: () => void;
+  /** Where this render's first image sits in the lightbox. */
+  slideIndex: number;
+  onOpen: (slide: number) => void;
 }) {
   const half = render.span === "half";
-  const sizes = half ? "(max-width: 768px) 100vw, 640px" : "(max-width: 1440px) 100vw, 1280px";
-  const ratio = `${render.image.width} / ${render.image.height}`;
+  const full = "(max-width: 1440px) 100vw, 1280px";
+  const sizes = half ? "(max-width: 768px) 100vw, 640px" : full;
+  const mainSlide = slideIndex + (render.source ? 1 : 0);
+  const mainLabel = render.source ? "Realized" : render.views?.length ? render.imageLabel : undefined;
+  const views = render.views ?? [];
+
+  const main = (
+    <Frame
+      render={render}
+      image={render.image}
+      label={mainLabel}
+      sizes={render.source ? "(max-width: 1024px) 100vw, 880px" : sizes}
+      priority={hero}
+      main
+      onOpen={() => onOpen(mainSlide)}
+    />
+  );
 
   return (
     <article
@@ -127,50 +213,54 @@ function Stage({
       style={tintStyle(render)}
     >
       <figure>
-        <div
-          className="render-stage group relative"
-          style={{ aspectRatio: ratio }}
-          onPointerMove={trackPointer}
-        >
-          {render.loop ? (
-            <Loop render={render} priority={hero} />
-          ) : render.clay ? (
-            <Compare render={render} sizes={sizes} priority={hero} />
-          ) : (
-            <Image
-              src={render.image.src}
-              alt={render.image.alt}
-              fill
-              sizes={sizes}
+        {render.source ? (
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.25fr)] lg:gap-5">
+            <Frame
+              render={render}
+              image={render.source}
+              label="Your product"
+              sizes="(max-width: 1024px) 100vw, 400px"
               priority={hero}
-              className="object-cover"
+              cutout
+              className="aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto"
+              onOpen={() => onOpen(slideIndex)}
             />
-          )}
-          <span className="render-sheen" aria-hidden="true" />
-          <button
-            type="button"
-            onClick={onOpen}
-            className="absolute top-3 right-3 z-10 grid h-11 w-11 place-items-center bg-ink/70 text-paper backdrop-blur-sm transition-colors hover:bg-signal hover:text-ink"
-            aria-label={`View ${render.title} full size`}
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-              <path d="M1 6V1h5M15 6V1h-5M1 10v5h5M15 10v5h-5" />
-            </svg>
-          </button>
-        </div>
-        <figcaption className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-baseline">
+            {main}
+          </div>
+        ) : (
+          main
+        )}
+        {views.length ? (
+          <div className={`mt-4 grid gap-4 lg:mt-5 lg:gap-5 ${views.length > 1 ? "sm:grid-cols-2" : ""}`}>
+            {views.map((v, i) => (
+              <Frame
+                key={v.src}
+                render={render}
+                image={v}
+                label={v.label}
+                sizes={views.length > 1 ? "(max-width: 640px) 100vw, 640px" : sizes}
+                priority={false}
+                onOpen={() => onOpen(mainSlide + 1 + i)}
+              />
+            ))}
+          </div>
+        ) : null}
+        <figcaption className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-baseline">
           <span className="font-mono text-sm text-signal">{pad(index + 1)}</span>
           <div>
             <h2
               id={`${render.id}-title`}
-              className={`display ${hero ? "text-[clamp(2.25rem,4vw,3.5rem)]" : "text-[clamp(1.75rem,3vw,2.5rem)]"}`}
+              className={`display ${hero ? "text-[clamp(2.25rem,4.5vw,4rem)]" : "text-[clamp(1.75rem,3vw,2.5rem)]"}`}
             >
               {render.title}
             </h2>
-            <p className="mt-1.5 text-stone">
+            <p className="mt-2 font-mono text-sm text-stone">
               {render.product}
               {render.year ? ` · ${render.year}` : ""}
             </p>
+            {render.blurb ? (
+              <p className="mt-3 max-w-[58ch] text-lg leading-relaxed text-soft">{render.blurb}</p>
+            ) : null}
           </div>
           {render.specs?.length ? (
             <ul className="flex flex-wrap gap-2 sm:justify-end" aria-label="Specs">
@@ -187,23 +277,24 @@ function Stage({
   );
 }
 
-/** Full-size viewer with previous / next (buttons and arrow keys). */
+/** Full-size viewer over every image on the page, with previous / next (buttons and arrow keys). */
 function Lightbox({
-  renders,
+  slides,
   index,
   onIndex,
   onClose,
 }: {
-  renders: Render[];
+  slides: RenderSlide[];
   index: number;
   onIndex: (i: number) => void;
   onClose: () => void;
 }) {
-  const render = renders[index];
-  const many = renders.length > 1;
+  const { render, image, label } = slides[index];
+  const many = slides.length > 1;
+  const isMain = image === render.image;
   const go = useCallback(
-    (step: number) => onIndex((index + step + renders.length) % renders.length),
-    [index, onIndex, renders.length],
+    (step: number) => onIndex((index + step + slides.length) % slides.length),
+    [index, onIndex, slides.length],
   );
 
   useEffect(() => {
@@ -220,28 +311,35 @@ function Lightbox({
     <Dialog onClose={onClose} label={render.title} size="xl">
       {(titleId) => (
         <figure className="bg-ink" style={tintStyle(render)}>
-          <div className="render-stage relative flex max-h-[80dvh] items-center justify-center">
-            {render.loop ? (
+          <div className="render-stage relative flex w-full justify-center">
+            {isMain && render.loop ? (
               <video
                 src={render.loop}
-                poster={render.image.src}
+                poster={image.src}
                 controls
                 autoPlay
                 muted
                 loop
                 playsInline
-                aria-label={render.image.alt}
+                aria-label={image.alt}
                 className="h-auto max-h-[80dvh] w-auto max-w-full"
               />
             ) : (
               <Image
-                src={render.image.src}
-                alt={render.image.alt}
-                width={render.image.width}
-                height={render.image.height}
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
                 sizes="96vw"
                 quality={90}
-                className="h-auto max-h-[80dvh] w-auto max-w-full object-contain"
+                loading="eager"
+                // Sized before it loads, so the viewer never collapses: as wide as
+                // fits, but no taller than 80% of the screen.
+                style={{
+                  width: `min(100%, calc(80dvh * ${image.width} / ${image.height}))`,
+                  aspectRatio: `${image.width} / ${image.height}`,
+                }}
+                className="h-auto object-contain"
               />
             )}
           </div>
@@ -249,18 +347,19 @@ function Lightbox({
             <div>
               <p id={titleId} className="text-lg font-bold">
                 <span className="mr-3 font-mono text-sm font-normal text-signal">
-                  {pad(index + 1)} / {pad(renders.length)}
+                  {pad(index + 1)} / {pad(slides.length)}
                 </span>
                 {render.title}
+                {label ? <span className="font-normal text-stone"> — {label}</span> : null}
               </p>
               <p className="text-stone">{render.product}</p>
             </div>
             {many ? (
               <div className="flex gap-2">
-                <button type="button" onClick={() => go(-1)} className="btn btn-sm btn-ghost" aria-label="Previous render">
+                <button type="button" onClick={() => go(-1)} className="btn btn-sm btn-ghost" aria-label="Previous image">
                   <span aria-hidden="true">←</span>
                 </button>
-                <button type="button" onClick={() => go(1)} className="btn btn-sm btn-ghost" aria-label="Next render">
+                <button type="button" onClick={() => go(1)} className="btn btn-sm btn-ghost" aria-label="Next image">
                   <span aria-hidden="true">→</span>
                 </button>
               </div>
@@ -275,16 +374,25 @@ function Lightbox({
 export function RenderShowcase({ renders }: { renders: Render[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const close = useCallback(() => setOpen(null), []);
+  const slides = renderSlides(renders);
+  const firstSlide = renders.map((r) => slides.findIndex((s) => s.render === r));
 
   return (
     <>
-      <div className="grid gap-x-8 gap-y-20 md:grid-cols-2 md:gap-y-28">
+      <div className="grid gap-x-8 gap-y-24 md:grid-cols-2 md:gap-y-36">
         {renders.map((render, i) => (
-          <Stage key={render.id} render={render} index={i} hero={i === 0} onOpen={() => setOpen(i)} />
+          <Stage
+            key={render.id}
+            render={render}
+            index={i}
+            hero={i === 0}
+            slideIndex={firstSlide[i]}
+            onOpen={setOpen}
+          />
         ))}
       </div>
       {open !== null ? (
-        <Lightbox renders={renders} index={open} onIndex={setOpen} onClose={close} />
+        <Lightbox slides={slides} index={open} onIndex={setOpen} onClose={close} />
       ) : null}
     </>
   );
