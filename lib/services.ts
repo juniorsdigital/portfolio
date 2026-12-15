@@ -442,7 +442,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         q: "Can I run these as paid ads?",
-        a: "Yes. Package prices are set for your store and organic social. Running the work as paid ads adds 25%, and print or out-of-home adds 25%. Your quote lists either one on its own line, so the price is settled before work starts.",
+        a: "Yes. Once the invoice is paid, the images and video are yours to use anywhere: your store, social, paid ads, print or out-of-home. There are no usage fees on top of the package price.",
       },
       {
         q: "What can I add to a package?",
@@ -458,7 +458,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: "Do I get the Blender files?",
-        a: "You get finished images and video. Editable .blend files are available for an extra 50%.",
+        a: "You get the finished images and video, and they're yours once the invoice is paid. The working .blend scene files are a separate add-on, at an extra 50%.",
       },
     ],
     serviceTypes: ["3D product visualization", "3D animation", "Product rendering"],
