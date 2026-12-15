@@ -11,6 +11,10 @@ import type { MetadataRoute } from "next";
 const SITE_UPDATED = "2026-11-11";
 const UPDATED: Record<string, string> = {
   "/brand": "2026-11-05",
+  "": "2026-12-14",
+  "/services": "2026-12-14",
+  "/services/graphic-design": "2026-12-14",
+  "/services/3d-product-scenes": "2026-12-14",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

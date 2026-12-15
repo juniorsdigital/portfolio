@@ -18,6 +18,9 @@ import {
 import { Testimonials } from "@/components/Testimonials";
 import { SITE } from "@/lib/site";
 
+/** Lowercases a name for use mid-sentence, keeping "3D" as written. */
+const inSentence = (name: string) => name.toLowerCase().replace("3d", "3D");
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -207,7 +210,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                   <Link
                     href={contactHref(service.slug, p.name)}
                     className="link inline-flex min-h-11 items-center text-lg"
-                    aria-label={`Get a quote for ${p.name.toLowerCase()}`}
+                    aria-label={`Get a quote for ${inSentence(p.name)}`}
                   >
                     Get a quote <span aria-hidden="true">&nbsp;→</span>
                   </Link>
@@ -334,7 +337,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </div>
           <div className="flex flex-col items-start gap-4">
             <Link href={contactHref(service.slug)} className="btn btn-ink min-h-14 px-8 text-lg">
-              Start a {service.name.toLowerCase()} project <span aria-hidden="true">→</span>
+              Start a {inSentence(service.name)} project <span aria-hidden="true">→</span>
             </Link>
             <p className="text-lg">
               Also:{" "}

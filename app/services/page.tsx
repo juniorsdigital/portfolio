@@ -13,8 +13,8 @@ import {
 import { SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Services & pricing — design, video & marketing",
-  description: `Cover art and graphic design, video editing and marketing from a freelancer in ${SITE.location}. Starting prices listed, a fixed quote within ${SITE.replyTime}.`,
+  title: "Services & pricing — design, video, marketing & 3D",
+  description: `Cover art and graphic design, video editing, marketing and 3D product scenes from a freelancer in ${SITE.location}. Starting prices listed, a fixed quote within ${SITE.replyTime}.`,
   path: "/services",
 });
 
@@ -59,9 +59,9 @@ export default function ServicesPage() {
             }
             aside={
               <p className="text-xl leading-relaxed text-soft">
-                Cover art and graphic design, video editing and marketing.
-                Starting prices are listed; every project gets a fixed quote
-                before it starts. Selling packs?{" "}
+                Cover art and graphic design, video editing, marketing and 3D
+                product scenes. Starting prices are listed; every project gets a
+                fixed quote before it starts. Selling packs?{" "}
                 <Link href="/cover-art" className="link text-paper">
                   See cover art for packs
                 </Link>

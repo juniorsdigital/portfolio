@@ -17,13 +17,13 @@ export function Offerings() {
           title="Covers first. Then the launch."
           aside={
             <p className="text-lg text-slate">
-              Cover art is the specialty. Trailers, ads and marketing are there
-              when the release needs them, and every job gets a fixed price
-              before it starts.
+              Cover art is the specialty. Trailers, ads, 3D product scenes and
+              marketing are there when the release needs them, and every job
+              gets a fixed price before it starts.
             </p>
           }
         />
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 md:grid-cols-2">
           {SERVICES.map((service) => (
             <article
               key={service.slug}
