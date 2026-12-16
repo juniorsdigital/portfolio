@@ -119,6 +119,18 @@ const siteJsonLd = {
         addressCountry: "US",
       },
       serviceType: SERVICES.map((s) => s.name),
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: SITE.email,
+        url: `${SITE.url}/contact`,
+        availableLanguage: "English",
+      },
+      potentialAction: {
+        "@type": "CommunicateAction",
+        name: "Send a project brief",
+        target: `${SITE.url}/contact`,
+      },
       priceRange: `$${Math.min(...SERVICES.map(startingPrice))}+`,
       hasOfferCatalog: {
         "@type": "OfferCatalog",

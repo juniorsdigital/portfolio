@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ContactForm, ContactFormFromParams } from "@/components/ContactForm";
+import { MCP_URL } from "@/lib/agent-content";
 import { pageMetadata } from "@/lib/seo";
 import { PROCESS } from "@/lib/services";
 import { SITE, TERMS } from "@/lib/site";
@@ -63,6 +64,12 @@ export default function ContactPage() {
             <a href={`mailto:${SITE.email}`} className="link text-ink">
               {SITE.email}
             </a>
+          </p>
+          <p className="mt-4 leading-relaxed text-slate">
+            Hiring through an AI assistant? Add{" "}
+            <span className="font-mono text-sm text-ink">{MCP_URL.replace("https://www.", "")}</span>{" "}
+            as a connector in Claude or ChatGPT and it can read my prices and
+            send me your brief.
           </p>
         </div>
       </div>
