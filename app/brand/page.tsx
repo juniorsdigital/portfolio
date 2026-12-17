@@ -270,7 +270,7 @@ export default function BrandCaseStudyPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/icon.svg" alt="Favicon: jrs. in ink on signal orange" width={96} height={96} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/icon.svg" alt="" width={32} height={32} />
+              <img src="/icon.svg" alt="Favicon at browser-tab size, 32 pixels" width={32} height={32} />
             </div>
           </div>
           <p className="mt-5 max-w-[70ch] text-slate">
