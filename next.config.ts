@@ -53,6 +53,39 @@ const nextConfig: NextConfig = {
         destination: "/contact",
         permanent: true,
       },
+      // The brand system case study moved from /work/brand-system to /brand on
+      // 2026-11-11. Google still has the old URL from the October sitemap.
+      {
+        source: "/work/brand-system",
+        destination: "/brand",
+        permanent: true,
+      },
+      // Leftovers from the old static site.
+      {
+        source: "/index.html",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/temp/juniors-digital.html",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/temp/portfolio.html",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/temp/start-a-project.html",
+        destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/temp/get-a-quote.html",
+        destination: "/contact",
+        permanent: true,
+      },
     ];
   },
 };
